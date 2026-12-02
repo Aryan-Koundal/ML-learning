@@ -25,13 +25,6 @@ class GDRegressor:
         self.intercept_ = 0
         self.coef_ = np.ones(x_train.shape[1])
         for i in range(self.epochs):
-            y_hat = np.dot(x_train,self.coef_)+self.intercept_
-            intercept_der = -2*np.mean(y_train-y_hat)
-            self.intercept_ = self.intercept_ - (self.lr * intercept_der)
-
-            coef_der = 2*np.dot((y_train-y_hat),x_train)/x_train.shape[0]
-            self.coef_ = self.coef_ - (self.lr * coef_der)
-        for i in range(self.epochs):
             y_hat = np.dot(x_train,self.coef_) + self.intercept_
 
             intercept_der = -2*np.mean(y_train-y_hat)
