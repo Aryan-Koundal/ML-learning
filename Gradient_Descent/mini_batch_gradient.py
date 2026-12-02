@@ -46,3 +46,6 @@ for i in range(100):
     
     idx = random.sample(range(x_train.shape[0]),batch_size)
     sgd.partial_fit(x_train[idx],y_train[idx])
+
+y_pred = sgd.predict(x_test)
+print(r2_score(y_test,y_pred))
