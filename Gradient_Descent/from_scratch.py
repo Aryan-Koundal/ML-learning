@@ -49,5 +49,7 @@ class GDRegressor:
             self.b = self.b - (self.lr*loss_slope_b)
             self.b = self.b - (self.lr*loss_slope_m)
         print(self.b,self.m)
-gd = GDRegressor(0.01,10)
+    def predict(self,x):
+        return self.m *x + self.b
+gd = GDRegressor(0.001,50)
 print(gd.fit(x,y))
