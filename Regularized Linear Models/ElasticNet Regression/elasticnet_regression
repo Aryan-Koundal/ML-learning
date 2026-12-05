@@ -1,0 +1,31 @@
+import numpy as np 
+from sklearn.datasets import load_diabetes
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import Ridge,LinearRegression,Lasso,ElasticNet
+from sklearn.datasets import make_regression
+from sklearn.metrics import r2_score
+import matplotlib.pyplot as plt
+
+x,y = load_diabetes(return_X_y=True)
+
+x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.2,random_state=0)
+
+lr = LinearRegression()
+lr.fit(x_train,y_train)
+prediction = lr.predict(x_test)
+print("lr r2_score = ",r2_score(y_test,prediction))
+
+R = Ridge(alpha=0.1)
+R.fit(x_train,y_train)
+prediction = R.predict(x_test)
+print("R r2_score = ",r2_score(y_test,prediction))
+
+L = Lasso(alpha=0.01)
+L.fit(x_train,y_train)
+prediction = L.predict(x_test)
+print("L r2_score = ",r2_score(y_test,prediction))
+
+En = ElasticNet(alpha=0.005,l1_ratio=0.9)
+En.fit(x_train,y_train)
+prediction = En.predict(x_test)
+print("En r2_score = ",r2_score(y_test,prediction))
