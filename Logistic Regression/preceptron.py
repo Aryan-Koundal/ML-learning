@@ -29,7 +29,7 @@ def perceptron(x,y):
         
 def step(z):
     return 1 if z>0 else 0
-intercept_,coef_ = perceptron(X,y)
+intercept_,coef_ = perceptron(x,y)
 print(coef_)
 print(intercept_)
 
