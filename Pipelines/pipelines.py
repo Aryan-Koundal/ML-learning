@@ -63,7 +63,7 @@ print("Accuracy = ",accuracy_score(y_test,prediction))
 
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import OneHotEncoder,MinMaxScaler
 from sklearn.preprocessing import OrdinalEncoder
 from sklearn.pipeline import Pipeline,make_pipeline
 from sklearn.feature_selection import SelectKBest,chi2
