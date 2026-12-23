@@ -146,7 +146,7 @@ y.to_file("titanic_report.html")
 df = pd.read_csv("csv_files/customer_purchase_10000.csv")
 
 x_train,x_test,y_train,y_test = train_test_split(df.drop("Purchased",axis=1),df["Purchased"],test_size=0.2,random_state=0)
-print(x_train.shape,x_test.shape)\
+print(x_train.shape,x_test.shape)
 print(y_test)
 scaler = StandardScaler()
 scaler.fit(x_train)
@@ -195,4 +195,3 @@ y_test_prediction = lr_scaled.predict(x_test_scaled)
 print("Accuracy = ",accuracy_score(y_test,y_test_prediction))
 print(confusion_matrix(y_test,y_test_prediction))
 print(classification_report(y_test,y_test_prediction))
-
