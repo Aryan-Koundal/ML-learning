@@ -56,3 +56,8 @@ print(df.isnull().sum())
 print(df.describe())
 print(df.duplicated().sum())
 print(df.corr()["Age"])
+
+def hello():
+    print("hello")
+
+hello()
