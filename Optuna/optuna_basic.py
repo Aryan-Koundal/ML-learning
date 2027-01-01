@@ -111,3 +111,82 @@ plot_contour(study).show()
 
 # 5. Hyperparameter Importance
 plot_param_importances(study).show()
+
+
+# Importing the required libraries
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.svm import SVC
+
+# Define the objective function for Optuna
+def objective(trial):
+    # Choose the algorithm to tune
+    classifier_name = trial.suggest_categorical('classifier', ['SVM', 'RandomForest', 'GradientBoosting'])
+
+    if classifier_name == 'SVM':
+        # SVM hyperparameters
+        c = trial.suggest_float('C', 0.1, 100, log=True)
+        kernel = trial.suggest_categorical('kernel', ['linear', 'rbf', 'poly', 'sigmoid'])
+        gamma = trial.suggest_categorical('gamma', ['scale', 'auto'])
+
+        model = SVC(C=c, kernel=kernel, gamma=gamma, random_state=42)
+
+    elif classifier_name == 'RandomForest':
+        # Random Forest hyperparameters
+        n_estimators = trial.suggest_int('n_estimators', 50, 300)
+        max_depth = trial.suggest_int('max_depth', 3, 20)
+        min_samples_split = trial.suggest_int('min_samples_split', 2, 10)
+        min_samples_leaf = trial.suggest_int('min_samples_leaf', 1, 10)
+        bootstrap = trial.suggest_categorical('bootstrap', [True, False])
+
+        model = RandomForestClassifier(
+            n_estimators=n_estimators,
+            max_depth=max_depth,
+            min_samples_split=min_samples_split,
+            min_samples_leaf=min_samples_leaf,
+            bootstrap=bootstrap,
+            random_state=42
+        )
+
+    elif classifier_name == 'GradientBoosting':
+        # Gradient Boosting hyperparameters
+        n_estimators = trial.suggest_int('n_estimators', 50, 300)
+        learning_rate = trial.suggest_float('learning_rate', 0.01, 0.3, log=True)
+        max_depth = trial.suggest_int('max_depth', 3, 20)
+        min_samples_split = trial.suggest_int('min_samples_split', 2, 10)
+        min_samples_leaf = trial.suggest_int('min_samples_leaf', 1, 10)
+
+        model = GradientBoostingClassifier(
+            n_estimators=n_estimators,
+            learning_rate=learning_rate,
+            max_depth=max_depth,
+            min_samples_split=min_samples_split,
+            min_samples_leaf=min_samples_leaf,
+            random_state=42
+        )
+
+    # Perform cross-validation and return the mean accuracy
+    score = cross_val_score(model, x_train, y_train, cv=3, scoring='accuracy').mean()
+    return score
+
+# Create a study and optimize it using CmaEsSampler
+study = optuna.create_study(direction='maximize')
+study.optimize(objective, n_trials=100)
+
+# Retrieve the best trial
+best_trial = study.best_trial
+print("Best trial parameters:", best_trial.params)
+print("Best trial accuracy:", best_trial.value)
+
+study.trials_dataframe()
+
+study.trials_dataframe()['params_classifier'].value_counts()
+
+study.trials_dataframe().groupby('params_classifier')['value'].mean()
+
+# 1. Optimization History
+plot_optimization_history(study).show()
+
+# 3. Slice Plot
+plot_slice(study).show()
+# 5. Hyperparameter Importance
+plot_param_importances(study).show()
